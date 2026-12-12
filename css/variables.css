@@ -1,0 +1,33 @@
+:root {
+    /* Fondos */
+    --bg-main: #090d16;
+    --bg-surface: #111827;
+    --bg-surface-hover: #1a2336;
+    --bg-input: #060910;
+
+    /* Acentos NexoNeural */
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --accent-glow: rgba(56, 189, 248, 0.16);
+    --secondary: #818cf8;
+
+    /* Textos */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Estados */
+    --success: #34d399;
+    --error: #f87171;
+
+    /* Bordes y radios */
+    --border-color: rgba(148, 163, 184, 0.15);
+    --border-focus: #38bdf8;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    /* Tipografía y espaciado */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --container-max: 1140px;
+}

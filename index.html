@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formación | NexoNeural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/home.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container navbar__inner">
+            <a href="#" class="navbar__logo">
+                <span class="logo-dot"></span> Nexo<span>Neural</span>
+            </a>
+            <nav class="navbar__nav">
+                <a href="https://nexoneural.es" target="_blank" rel="noopener">Inicio</a>
+                <a href="#guias-gratuitas">Guías Abiertas</a>
+                <a href="#acceso-alumnos" class="btn btn--outline btn--sm">Acceso Alumnos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO / PRESENTACIÓN + ACCESO POR CÓDIGO -->
+        <section class="hero" id="acceso-alumnos">
+            <div class="container hero__grid">
+
+                <div class="hero__content">
+                    <span class="badge">NexoNeural Academy</span>
+                    <h1>De la teoría presencial a la práctica interactiva</h1>
+                    <p class="hero__subtitle">
+                        Continúa tu aprendizaje tras nuestras sesiones presenciales. Entrena con entornos guiados paso a
+                        paso, valida tus flujos de IA y domina cada herramienta a tu ritmo.
+                    </p>
+                </div>
+
+                <!-- CAJA DE CÓDIGO DE ALUMNO -->
+                <div class="code-card">
+                    <h2>Entorno Interactivo</h2>
+                    <p>Introduce el código facilitado durante tu formación presencial para desbloquear tu ruta práctica.
+                    </p>
+
+                    <form id="code-form" class="code-form">
+                        <label for="access-code" class="sr-only">Código de acceso</label>
+                        <input type="text" id="access-code" placeholder="Ej: NEXO2026" autocomplete="off" required />
+                        <button type="submit" class="btn btn--primary">Acceder al curso</button>
+                    </form>
+
+                    <p id="code-feedback" class="code-feedback" aria-live="polite"></p>
+
+                    <div class="demo-hint">
+                        <span>¿Evaluando la demo?</span>
+                        <button type="button" id="fill-demo-btn" class="link-btn">Usar código NEXO2026</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CURSOS GUÍA CORTOS (ABIERTOS) -->
+        <section class="guides section" id="guias-gratuitas">
+            <div class="container">
+                <div class="section__header">
+                    <h2>Guías rápidas de iniciación</h2>
+                    <p>Recursos abiertos para preparar tu entorno antes de venir a clase o empezar desde cero.</p>
+                </div>
+
+                <div class="guides__grid">
+
+                    <article class="guide-card">
+                        <div class="guide-card__top">
+                            <span class="tag">12 min · Vídeo + Guía</span>
+                            <h3>Cómo instalar y configurar tu primer agente local</h3>
+                            <p>Prepara tu máquina desde cero, instala las dependencias clave y lanza tu primer flujo
+                                autónomo sin errores.</p>
+                        </div>
+                        <button type="button" class="btn btn--outline btn--full" data-guide="agente">Ver guía
+                            rápida</button>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-card__top">
+                            <span class="tag">8 min · Guía práctica</span>
+                            <h3>Estructura de prompts para automatización real</h3>
+                            <p>Aprende a diseñar instrucciones deterministas con salida estructurada lista para conectar
+                                con tus herramientas.</p>
+                        </div>
+                        <button type="button" class="btn btn--outline btn--full" data-guide="prompts">Ver guía
+                            rápida</button>
+                    </article>
+
+                    <article class="guide-card">
+                        <div class="guide-card__top">
+                            <span class="tag">15 min · Checklist</span>
+                            <h3>Conecta APIs externas de forma segura</h3>
+                            <p>Gestión de variables de entorno, límites de uso y buenas prácticas para evitar exponer
+                                claves en tus proyectos.</p>
+                        </div>
+                        <button type="button" class="btn btn--outline btn--full" data-guide="apis">Ver guía
+                            rápida</button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA CURSOS GUÍA ABIERTOS -->
+    <dialog id="guide-modal" class="modal">
+        <div class="modal__box">
+            <div class="modal__header">
+                <h3 id="modal-title">Título de la guía</h3>
+                <button type="button" id="close-modal" class="modal__close" aria-label="Cerrar">&times;</button>
+            </div>
+            <div id="modal-body" class="modal__body"></div>
+        </div>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 NexoNeural · Plataforma de Formación Interactiva</p>
+            <a href="https://nexoneural.es" target="_blank" rel="noopener">nexoneural.es</a>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
