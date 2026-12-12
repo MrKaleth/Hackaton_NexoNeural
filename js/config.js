@@ -1,21 +1,26 @@
-export const VALID_CODES = {
+export const COURSE_PACKS = {
   NEXO2026: {
-    courseId: "agentes-ia-pro",
-    studentName: "Darío · Alumno Presencial",
-    cohort: "Edición Sevilla 2026",
-    title: "Despliegue y Orquestación de Agentes IA"
-  },
+    id: "NEXO2026",
+    title: "Despliegue y Orquestación de Agentes IA",
+    edition: "Conjunto de Cursos · NEXO2026"
+  }
+};
+
+export const VALID_CODES = {
   AGENTE01: {
-    courseId: "agentes-ia-pro",
-    studentName: "Jurado Hackatón",
-    cohort: "Acceso Evaluación",
-    title: "Despliegue y Orquestación de Agentes IA"
+    packCode: "NEXO2026",
+    studentName: "Agente 01 · Darío",
+    countsInAverage: true
   },
-  ALUMNO02: {
-    courseId: "agentes-ia-pro",
-    studentName: "Laura Martín",
-    cohort: "Edición Sevilla 2026",
-    title: "Despliegue y Orquestación de Agentes IA"
+  AGENTE02: {
+    packCode: "NEXO2026",
+    studentName: "Agente 02 · Laura",
+    countsInAverage: true
+  },
+  NEXO2026: {
+    packCode: "NEXO2026",
+    studentName: "Invitado · Pack NEXO2026",
+    countsInAverage: false
   }
 };
 

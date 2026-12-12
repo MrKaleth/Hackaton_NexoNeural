@@ -1,4 +1,4 @@
-import { VALID_CODES } from "./config.js";
+import { VALID_CODES, COURSE_PACKS } from "./config.js";
 
 const MODULES = [
     {
@@ -114,10 +114,11 @@ const MODULES = [
     }
 ];
 
-// Recuperar sesión del código introducido (aislado por código)
+// Recuperar sesión del alumno (por defecto AGENTE01 si se abre directo)
 const storedSession = JSON.parse(localStorage.getItem("nexo_session") || "null");
-const activeCode = storedSession?.code && VALID_CODES[storedSession.code] ? storedSession.code : "NEXO2026";
+const activeCode = storedSession?.code && VALID_CODES[storedSession.code] ? storedSession.code : "AGENTE01";
 const activeUser = VALID_CODES[activeCode];
+const activePack = COURSE_PACKS[activeUser.packCode] || COURSE_PACKS.NEXO2026;
 const PROGRESS_KEY = `nexo_progress_${activeCode}`;
 
 function loadUserProgress() {
@@ -132,17 +133,17 @@ function saveUserProgress() {
     }));
 }
 
-// Calcular media real entre todos los códigos registrados en VALID_CODES
+// Calcular media real únicamente entre los alumnos (AGENTE01 y AGENTE02)
 function getRealGroupAverage() {
-    const codes = Object.keys(VALID_CODES);
-    if (codes.length === 0) return 0;
+    const studentCodes = Object.keys(VALID_CODES).filter((code) => VALID_CODES[code].countsInAverage);
+    if (studentCodes.length === 0) return 0;
 
-    const totalPoints = codes.reduce((sum, code) => {
+    const totalPoints = studentCodes.reduce((sum, code) => {
         const saved = JSON.parse(localStorage.getItem(`nexo_progress_${code}`) || "null");
         return sum + (saved?.points || 0);
     }, 0);
 
-    return Math.round(totalPoints / codes.length);
+    return Math.round(totalPoints / studentCodes.length);
 }
 
 const initialProgress = loadUserProgress();
@@ -157,11 +158,11 @@ let state = {
     timerId: null
 };
 
-// Pintar datos del usuario activo en cabecera y perfil
+// Pintar datos del pack de cursos (NEXO2026) y del agente activo en cabecera y perfil
 document.getElementById("profile-name").textContent = activeUser.studentName;
 document.getElementById("profile-code").textContent = activeCode;
-document.getElementById("header-course-title").textContent = activeUser.title;
-document.getElementById("header-cohort").textContent = activeUser.cohort;
+document.getElementById("header-course-title").textContent = activePack.title;
+document.getElementById("header-cohort").textContent = activePack.edition;
 
 // Marcador de puntos vs media real del grupo
 function renderScore() {
