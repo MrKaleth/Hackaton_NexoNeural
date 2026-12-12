@@ -1,33 +1,46 @@
 :root {
-    /* Fondos */
-    --bg-main: #090d16;
-    --bg-surface: #111827;
-    --bg-surface-hover: #1a2336;
-    --bg-input: #060910;
+    /* Paleta oficial NexoNeural (Kadence Global Palette) */
+    --global-palette1: #2B6CB0;
+    --global-palette2: #265E9A;
+    --global-palette3: #222222;
+    --global-palette4: #3B3B3B;
+    --global-palette5: #515151;
+    --global-palette6: #626262;
+    --global-palette7: #E1E1E1;
+    --global-palette8: #F7F7F7;
+    --global-palette9: #ffffff;
 
-    /* Acentos NexoNeural */
-    --primary: #38bdf8;
-    --primary-hover: #0ea5e9;
-    --accent-glow: rgba(56, 189, 248, 0.16);
-    --secondary: #818cf8;
+    /* Tokens de marca y botones */
+    --brand-primary: var(--global-palette1);
+    --brand-secondary: var(--global-palette2);
+    --brand-button: #3633e1;
+    --brand-button-hover: #2f2ffc;
+    --brand-accent: #ED8936;
+    --brand-gradient: linear-gradient(135deg, rgb(6, 147, 227) 0%, rgb(155, 81, 224) 100%);
 
-    /* Textos */
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    /* Superficies y textos */
+    --bg-main: var(--global-palette9);
+    --bg-surface: var(--global-palette8);
+    --bg-header: var(--global-palette3);
+    --text-heading: var(--global-palette3);
+    --text-body: var(--global-palette4);
+    --text-muted: var(--global-palette6);
+    --border-color: var(--global-palette7);
 
     /* Estados */
-    --success: #34d399;
-    --error: #f87171;
+    --notice-success: #38A169;
+    --notice-error: #E53E3E;
+    --notice-info: #3182CE;
 
-    /* Bordes y radios */
-    --border-color: rgba(148, 163, 184, 0.15);
-    --border-focus: #38bdf8;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 18px;
+    /* Tipografía y layout oficial */
+    --font-body: 'Urbanist', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+    --font-nav: 'Manrope', sans-serif;
+    --content-width: 1290px;
+    --edge-padding: 1.5rem;
 
-    /* Tipografía y espaciado */
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --container-max: 1140px;
+    /* Radios Kadence */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
 }
