@@ -1,12 +1,20 @@
 export const VALID_CODES = {
   NEXO2026: {
     courseId: "agentes-ia-pro",
-    studentName: "Alumno Presencial",
+    studentName: "Darío · Alumno Presencial",
+    cohort: "Edición Sevilla 2026",
     title: "Despliegue y Orquestación de Agentes IA"
   },
   AGENTE01: {
     courseId: "agentes-ia-pro",
-    studentName: "Demo Jurado",
+    studentName: "Jurado Hackatón",
+    cohort: "Acceso Evaluación",
+    title: "Despliegue y Orquestación de Agentes IA"
+  },
+  ALUMNO02: {
+    courseId: "agentes-ia-pro",
+    studentName: "Laura Martín",
+    cohort: "Edición Sevilla 2026",
     title: "Despliegue y Orquestación de Agentes IA"
   }
 };

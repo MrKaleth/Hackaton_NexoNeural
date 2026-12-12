@@ -76,7 +76,7 @@
 }
 
 .score-widget__bar-wrap {
-    width: 190px;
+    width: 205px;
 }
 
 .score-widget__top {
@@ -148,7 +148,7 @@
     color: rgba(255, 255, 255, 0.85);
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
 
 .icon-btn:hover {
@@ -156,11 +156,19 @@
     color: #fff;
 }
 
+.icon-btn--light {
+    background: var(--bg-surface);
+    color: var(--text-heading);
+    border-color: var(--border-color);
+    width: 34px;
+    height: 34px;
+}
+
 .header-popover {
     position: absolute;
     right: 0;
     top: calc(100% + 10px);
-    width: 230px;
+    width: 245px;
     background: var(--bg-main);
     color: var(--text-body);
     border: 1px solid var(--border-color);
@@ -235,6 +243,14 @@
     overflow: hidden;
 }
 
+/* Soporte nativo para pantalla completa conservando controles e interacciones */
+.video-panel:fullscreen {
+    border-radius: 0;
+    border: none;
+    width: 100vw;
+    height: 100vh;
+}
+
 .video-stage {
     position: relative;
     flex: 1;
@@ -301,7 +317,7 @@
     box-shadow: 0 0 18px rgba(54, 51, 225, 0.6);
 }
 
-/* Nodos flotantes "Int" sobre el vídeo */
+/* Nodos flotantes "Int" sobre el vídeo (aparecen dinámicamente) */
 .hotspots-layer {
     position: absolute;
     inset: 0;
@@ -324,7 +340,7 @@
     font-weight: 700;
     border: 2px solid #ffffff;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    animation: pulsePin 2s infinite;
+    animation: popIn 0.3s ease-out, pulsePin 2s infinite 0.3s;
     transition: transform 0.2s;
 }
 
@@ -335,6 +351,18 @@
 .hotspot-pin.completed {
     background: var(--notice-success);
     animation: none;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes pulsePin {
@@ -448,12 +476,13 @@
 /* Barra inferior de controles */
 .player-controls {
     height: 58px;
-    padding: 0 1.25rem;
+    padding: 0 1rem;
     background: var(--bg-main);
     border-top: 1px solid var(--border-color);
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
+    flex-shrink: 0;
 }
 
 .btn--sm {
@@ -482,13 +511,23 @@
 
 .timeline-marker {
     position: absolute;
-    top: -3px;
-    width: 14px;
-    height: 14px;
+    top: -4px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     background: var(--brand-button);
     border: 2px solid #fff;
     transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s;
+}
+
+.timeline-marker:hover {
+    transform: translateX(-50%) scale(1.2);
+}
+
+.timeline-marker.completed {
+    background: var(--notice-success);
 }
 
 .time-display {
@@ -690,6 +729,10 @@
     font-weight: 700;
     color: var(--brand-primary);
     margin-bottom: 0.3rem;
+}
+
+.course-item__top .done-tag {
+    color: var(--notice-success);
 }
 
 .course-item h3 {

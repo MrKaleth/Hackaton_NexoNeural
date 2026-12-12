@@ -1,10 +1,11 @@
-// Datos de módulos y nodos interactivos ("Int" / "Inta" del boceto)
+import { VALID_CODES } from "./config.js";
+
 const MODULES = [
     {
         id: "mod-1",
         code: "Módulo 01",
         title: "Arquitectura de un Agente con Memoria",
-        desc: "Cómo decide un agente cuándo consultar contexto y cuándo ejecutar una herramienta externa.",
+        desc: "Pulsa Reproducir para iniciar la clase. Los nodos interactivos aparecerán en pantalla en los puntos clave de la explicación.",
         duration: 40,
         pointsAvailable: 70,
         aiContext: "En este módulo vemos el bucle Razón-Acción (ReAct): el modelo evalúa la petición, consulta su memoria vectorial y llama a una herramienta solo si le faltan datos.",
@@ -43,7 +44,7 @@ const MODULES = [
         id: "mod-2",
         code: "Módulo 02",
         title: "Prompts Deterministas y Salida JSON",
-        desc: "Garantiza estructuras válidas para conectar tu agente con bases de datos o webhooks.",
+        desc: "Garantiza estructuras válidas para conectar tu agente con bases de datos o webhooks sin fallos de sintaxis.",
         duration: 40,
         pointsAvailable: 40,
         aiContext: "Para automatización real usamos Structured Outputs (JSON Schema) y ejemplos few-shot para que el código que recibe la respuesta nunca rompa al hacer JSON.parse().",
@@ -91,7 +92,7 @@ const MODULES = [
         id: "mod-4",
         code: "Curso Extra",
         title: "Despliegue y Monitorización de Costes",
-        desc: "Control de tokens, caché semántica y alertas en producción.",
+        desc: "Control de tokens, caché semántica y alertas de consumo en producción.",
         duration: 40,
         pointsAvailable: 50,
         aiContext: "En producción es clave registrar latencia, tokens por petición y activar caché semántica para consultas repetidas.",
@@ -113,33 +114,63 @@ const MODULES = [
     }
 ];
 
-// Estado de sesión y puntos
-const GROUP_AVG_POINTS = 95;
-const MAX_POINTS_SCALE = 200;
+// Recuperar sesión del código introducido (aislado por código)
+const storedSession = JSON.parse(localStorage.getItem("nexo_session") || "null");
+const activeCode = storedSession?.code && VALID_CODES[storedSession.code] ? storedSession.code : "NEXO2026";
+const activeUser = VALID_CODES[activeCode];
+const PROGRESS_KEY = `nexo_progress_${activeCode}`;
+
+function loadUserProgress() {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
+    return saved || { points: 0, completedIds: [] };
+}
+
+function saveUserProgress() {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        points: state.points,
+        completedIds: state.completedIds
+    }));
+}
+
+// Calcular media real entre todos los códigos registrados en VALID_CODES
+function getRealGroupAverage() {
+    const codes = Object.keys(VALID_CODES);
+    if (codes.length === 0) return 0;
+
+    const totalPoints = codes.reduce((sum, code) => {
+        const saved = JSON.parse(localStorage.getItem(`nexo_progress_${code}`) || "null");
+        return sum + (saved?.points || 0);
+    }, 0);
+
+    return Math.round(totalPoints / codes.length);
+}
+
+const initialProgress = loadUserProgress();
+const MAX_POINTS_SCALE = MODULES.reduce((sum, mod) => sum + mod.pointsAvailable, 0);
 
 let state = {
     currentModuleIndex: 0,
-    points: Number(localStorage.getItem("nexo_points")) || 90,
-    completedIds: JSON.parse(localStorage.getItem("nexo_completed") || "[]"),
+    points: initialProgress.points,
+    completedIds: initialProgress.completedIds,
     currentTime: 0,
     isPlaying: false,
     timerId: null
 };
 
-// Cargar datos del alumno que metió el código en index.html
-const session = JSON.parse(localStorage.getItem("nexo_session") || "null");
-if (session) {
-    document.getElementById("profile-name").textContent = session.studentName;
-    document.getElementById("profile-code").textContent = session.code;
-    document.getElementById("header-course-title").textContent = session.title;
-}
+// Pintar datos del usuario activo en cabecera y perfil
+document.getElementById("profile-name").textContent = activeUser.studentName;
+document.getElementById("profile-code").textContent = activeCode;
+document.getElementById("header-course-title").textContent = activeUser.title;
+document.getElementById("header-cohort").textContent = activeUser.cohort;
 
-// Actualizar marcador de puntos vs media
+// Marcador de puntos vs media real del grupo
 function renderScore() {
-    document.getElementById("user-points").textContent = `${state.points} pts`;
-    document.getElementById("avg-points").textContent = `${GROUP_AVG_POINTS} pts`;
+    const groupAvg = getRealGroupAverage();
 
-    const diff = state.points - GROUP_AVG_POINTS;
+    document.getElementById("user-points").textContent = `${state.points} pts`;
+    document.getElementById("avg-points").textContent = `${groupAvg} pts`;
+
+    const diff = state.points - groupAvg;
     const badge = document.getElementById("points-diff-badge");
     if (diff >= 0) {
         badge.textContent = `+${diff} pts sobre media`;
@@ -150,21 +181,27 @@ function renderScore() {
     }
 
     const userPct = Math.min(100, (state.points / MAX_POINTS_SCALE) * 100);
-    const avgPct = Math.min(100, (GROUP_AVG_POINTS / MAX_POINTS_SCALE) * 100);
+    const avgPct = Math.min(100, (groupAvg / MAX_POINTS_SCALE) * 100);
     document.getElementById("user-score-bar").style.width = `${userPct}%`;
     document.getElementById("avg-score-marker").style.left = `${avgPct}%`;
 }
 
-// Renderizar barra derecha desplegable de cursos/módulos
+// Barra derecha desplegable de módulos/cursos
 function renderCoursesDrawer() {
     const list = document.getElementById("courses-list");
     list.innerHTML = MODULES.map((mod, idx) => {
         const activeClass = idx === state.currentModuleIndex ? "active" : "";
+        const doneCount = mod.interactions.filter((i) => state.completedIds.includes(i.id)).length;
+        const totalCount = mod.interactions.length;
+        const isAllDone = doneCount === totalCount;
+
         return `
       <button type="button" class="course-item ${activeClass}" data-mod-index="${idx}">
         <div class="course-item__top">
           <span>${mod.code}</span>
-          <span>+${mod.pointsAvailable} pts</span>
+          <span class="${isAllDone ? "done-tag" : ""}">
+            ${isAllDone ? "&#10003; Completado" : `${doneCount}/${totalCount} retos`}
+          </span>
         </div>
         <h3>${mod.title}</h3>
       </button>
@@ -190,16 +227,17 @@ function loadModule(index) {
     document.getElementById("lesson-desc").textContent = mod.desc;
     document.getElementById("interaction-overlay").hidden = true;
 
-    renderHotspots(mod);
     renderTimelineMarkers(mod);
     updateTimelineUI();
     renderCoursesDrawer();
 }
 
-// Pintar los nodos flotantes "Int" encima del vídeo
+// Solo muestra los nodos cuyo segundo ya ha llegado en el vídeo
 function renderHotspots(mod) {
     const layer = document.getElementById("hotspots-layer");
-    layer.innerHTML = mod.interactions.map((item) => {
+    const visibleInteractions = mod.interactions.filter((item) => state.currentTime >= item.time);
+
+    layer.innerHTML = visibleInteractions.map((item) => {
         const done = state.completedIds.includes(item.id);
         return `
       <button 
@@ -221,12 +259,33 @@ function renderHotspots(mod) {
     });
 }
 
+// Marcadores clicables en la línea de tiempo
 function renderTimelineMarkers(mod) {
     const markers = document.getElementById("timeline-markers");
     markers.innerHTML = mod.interactions.map((item) => {
         const pct = (item.time / mod.duration) * 100;
-        return `<span class="timeline-marker" style="left: ${pct}%" title="${item.label}"></span>`;
+        const done = state.completedIds.includes(item.id);
+        return `
+      <button
+        type="button"
+        class="timeline-marker ${done ? "completed" : ""}"
+        style="left: ${pct}%"
+        data-jump-time="${item.time}"
+        title="Saltar a ${item.label} (00:${String(item.time).padStart(2, "0")})"
+      ></button>
+    `;
     }).join("");
+
+    markers.querySelectorAll("[data-jump-time]").forEach((marker) => {
+        marker.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const targetTime = Number(marker.dataset.jumpTime);
+            state.currentTime = targetTime;
+            updateTimelineUI();
+            const hit = mod.interactions.find((i) => i.time === targetTime);
+            if (hit) openInteraction(hit);
+        });
+    });
 }
 
 // Abrir reto interactivo sobre el vídeo
@@ -252,10 +311,11 @@ function openInteraction(item) {
                 if (!state.completedIds.includes(item.id)) {
                     state.completedIds.push(item.id);
                     state.points += item.points;
-                    localStorage.setItem("nexo_points", String(state.points));
-                    localStorage.setItem("nexo_completed", JSON.stringify(state.completedIds));
+                    saveUserProgress();
                     renderScore();
                     renderHotspots(MODULES[state.currentModuleIndex]);
+                    renderTimelineMarkers(MODULES[state.currentModuleIndex]);
+                    renderCoursesDrawer();
                     feedbackEl.style.color = "var(--notice-success)";
                     feedbackEl.textContent = `¡Correcto! Has sumado +${item.points} puntos.`;
                 } else {
@@ -277,7 +337,7 @@ document.getElementById("close-interaction-btn").addEventListener("click", () =>
     document.getElementById("interaction-overlay").hidden = true;
 });
 
-// Reproducción simulada y disparo automático en el segundo clave
+// Reproducción y disparo en el segundo exacto
 function playVideo() {
     if (state.isPlaying) return;
     state.isPlaying = true;
@@ -296,8 +356,6 @@ function playVideo() {
 
         if (state.currentTime >= mod.duration) {
             pauseVideo();
-            state.currentTime = 0;
-            updateTimelineUI();
         }
     }, 1000);
 }
@@ -314,6 +372,7 @@ function updateTimelineUI() {
     document.getElementById("timeline-progress").style.width = `${pct}%`;
     const sec = String(state.currentTime).padStart(2, "0");
     document.getElementById("time-display").textContent = `00:${sec} / 00:${mod.duration}`;
+    renderHotspots(mod);
 }
 
 document.getElementById("play-pause-btn").addEventListener("click", () => {
@@ -326,6 +385,16 @@ document.getElementById("timeline-bar").addEventListener("click", (e) => {
     const mod = MODULES[state.currentModuleIndex];
     state.currentTime = Math.round(ratio * mod.duration);
     updateTimelineUI();
+});
+
+// Pantalla completa del reproductor (incluye retos e interfaz)
+const videoPanel = document.getElementById("video-panel");
+document.getElementById("fullscreen-btn").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+        videoPanel.requestFullscreen?.();
+    } else {
+        document.exitFullscreen?.();
+    }
 });
 
 // Chat IA contextual
@@ -347,7 +416,7 @@ function askTutor(question) {
 
     setTimeout(() => {
         const q = question.toLowerCase();
-        let reply = `${mod.aiContext} Si quieres, revisa los nodos interactivos del vídeo para ponerlo a prueba.`;
+        let reply = `${mod.aiContext} Avanza en el vídeo para desbloquear los retos prácticos de este bloque.`;
         if (q.includes("bucle")) {
             reply = "Para evitar bucles infinitos en un agente debes fijar un parámetro max_iterations (por ejemplo 5 pasos) y validar el estado de error de cada herramienta antes de reintentar.";
         } else if (q.includes("resum")) {
@@ -395,7 +464,7 @@ document.addEventListener("click", (e) => {
     }
 });
 
-// Controles reales de accesibilidad y reinicio demo
+// Controles reales de accesibilidad y reinicio por código
 document.getElementById("a11y-text-toggle").addEventListener("change", (e) => {
     document.body.classList.toggle("a11y-large-text", e.target.checked);
 });
@@ -405,10 +474,9 @@ document.getElementById("a11y-contrast-toggle").addEventListener("change", (e) =
 });
 
 document.getElementById("reset-progress-btn").addEventListener("click", () => {
-    state.points = 90;
+    state.points = 0;
     state.completedIds = [];
-    localStorage.removeItem("nexo_points");
-    localStorage.removeItem("nexo_completed");
+    localStorage.removeItem(PROGRESS_KEY);
     renderScore();
     loadModule(state.currentModuleIndex);
 });
