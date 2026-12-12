@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entorno Interactivo | NexoNeural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Urbanist:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/curso.css" />
+</head>
+
+<body class="course-app">
+
+    <!-- CABECERA SUPERIOR -->
+    <header class="course-header">
+        <div class="course-header__left">
+            <a href="../index.html" class="navbar__logo" title="Volver a Formación">
+                <img src="../assets/img/logo-nexoneural.png" alt="NexoNeural" />
+            </a>
+            <span class="header-divider"></span>
+            <div class="course-meta">
+                <span class="course-meta__label">Curso Interactivo</span>
+                <h1 id="header-course-title" class="course-meta__title">Orquestación de Agentes IA</h1>
+            </div>
+        </div>
+
+        <!-- SISTEMA DE PUNTOS Y COMPARATIVA CON LA MEDIA -->
+        <div class="score-widget" aria-label="Puntuación y comparativa con la media">
+            <div class="score-widget__item">
+                <span class="score-widget__label">Tus puntos</span>
+                <strong id="user-points" class="score-widget__value">90 pts</strong>
+            </div>
+            <div class="score-widget__bar-wrap">
+                <div class="score-widget__top">
+                    <span>Media grupo: <strong id="avg-points">95 pts</strong></span>
+                    <span id="points-diff-badge" class="score-badge score-badge--behind">-5 pts</span>
+                </div>
+                <div class="score-track">
+                    <div id="user-score-bar" class="score-track__user" style="width: 45%"></div>
+                    <div id="avg-score-marker" class="score-track__avg" style="left: 47.5%" title="Media del grupo">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCESOS DERECHA: PERFIL, ACCESIBILIDAD, AJUSTES -->
+        <div class="course-header__right">
+            <!-- Botón Perfil -->
+            <div class="header-menu">
+                <button type="button" class="icon-btn" data-popover="popover-profile" aria-label="Perfil del alumno"
+                    title="Perfil">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg>
+                </button>
+                <div id="popover-profile" class="header-popover" hidden>
+                    <p class="popover-title" id="profile-name">Alumno Presencial</p>
+                    <p class="popover-sub">Código: <strong id="profile-code">NEXO2026</strong></p>
+                    <hr />
+                    <a href="../index.html" class="popover-link">Cambiar código / Salir</a>
+                </div>
+            </div>
+
+            <!-- Botón Accesibilidad -->
+            <div class="header-menu">
+                <button type="button" class="icon-btn" data-popover="popover-a11y"
+                    aria-label="Opciones de accesibilidad" title="Accesibilidad">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="5" r="2" />
+                        <path d="M5 9h14M12 9v6m-3 6 3-6 3 6" />
+                    </svg>
+                </button>
+                <div id="popover-a11y" class="header-popover" hidden>
+                    <p class="popover-title">Accesibilidad</p>
+                    <label class="toggle-row">
+                        <span>Texto ampliado</span>
+                        <input type="checkbox" id="a11y-text-toggle" />
+                    </label>
+                    <label class="toggle-row">
+                        <span>Alto contraste</span>
+                        <input type="checkbox" id="a11y-contrast-toggle" />
+                    </label>
+                </div>
+            </div>
+
+            <!-- Botón Ajustes -->
+            <div class="header-menu">
+                <button type="button" class="icon-btn" data-popover="popover-settings"
+                    aria-label="Ajustes del reproductor" title="Ajustes">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" />
+                    </svg>
+                </button>
+                <div id="popover-settings" class="header-popover" hidden>
+                    <p class="popover-title">Ajustes del entorno</p>
+                    <label class="toggle-row">
+                        <span>Pausa auto en retos</span>
+                        <input type="checkbox" id="setting-autopause" checked />
+                    </label>
+                    <hr />
+                    <button type="button" id="reset-progress-btn" class="popover-link danger">Reiniciar puntos
+                        demo</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- WORKSPACE PRINCIPAL: VÍDEO + CHAT IA + DESPLEGABLE CURSOS -->
+    <main id="workspace-grid" class="workspace">
+
+        <!-- COLUMNA 1: VÍDEO + NODOS DE INTERACTIVIDAD -->
+        <section class="video-panel" aria-label="Reproductor interactivo">
+            <div class="video-stage" id="video-stage">
+                <!-- Escena visual de la lección -->
+                <div class="video-screen">
+                    <span class="lesson-pill" id="lesson-tag">Módulo 01 · En curso</span>
+                    <h2 id="lesson-title">Arquitectura de un Agente con Memoria y Herramientas</h2>
+                    <p id="lesson-desc">
+                        Observa cómo el agente decide cuándo consultar una base vectorial y cuándo ejecutar una acción
+                        externa. Haz clic en los nodos flotantes o dale a Play para activar los retos.
+                    </p>
+
+                    <!-- Esquema visual animado dentro del reproductor -->
+                    <div class="diagram-preview">
+                        <div class="node-box">Input Usuario</div>
+                        <span class="node-arrow">&rarr;</span>
+                        <div class="node-box node-box--active">LLM Router</div>
+                        <span class="node-arrow">&rarr;</span>
+                        <div class="node-box">Tool / API</div>
+                    </div>
+                </div>
+
+                <!-- CAPA DE NODOS INTERACTIVOS FLOTANTES (Int / Inta del boceto) -->
+                <div id="hotspots-layer" class="hotspots-layer"></div>
+
+                <!-- TARJETA DE INTERACCIÓN ACTIVA SOBRE EL VÍDEO -->
+                <div id="interaction-overlay" class="interaction-overlay" hidden>
+                    <div class="interaction-card">
+                        <div class="interaction-card__header">
+                            <span class="int-badge" id="int-points-tag">+35 PTS</span>
+                            <button type="button" id="close-interaction-btn" class="int-close"
+                                aria-label="Cerrar reto">&times;</button>
+                        </div>
+                        <h3 id="int-question">Pregunta interactiva</h3>
+                        <div id="int-options" class="int-options"></div>
+                        <p id="int-feedback" class="int-feedback"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTROLES DEL REPRODUCTOR -->
+            <div class="player-controls">
+                <button type="button" id="play-pause-btn" class="btn btn--primary btn--sm">
+                    &#9654; Reproducir
+                </button>
+
+                <div class="timeline-wrap">
+                    <div id="timeline-bar" class="timeline-bar" role="slider" aria-label="Progreso del vídeo"
+                        tabindex="0">
+                        <div id="timeline-progress" class="timeline-progress"></div>
+                        <div id="timeline-markers" class="timeline-markers"></div>
+                    </div>
+                </div>
+
+                <span id="time-display" class="time-display">00:00 / 00:40</span>
+            </div>
+        </section>
+
+        <!-- COLUMNA 2: CHAT IA TUTOR -->
+        <aside class="chat-panel" aria-label="Chat tutor con inteligencia artificial">
+            <div class="panel-header">
+                <div class="chat-title">
+                    <span class="status-dot"></span>
+                    <h2>Chat IA</h2>
+                </div>
+                <span class="panel-tag">Tutor Contextual</span>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="msg msg--ai">
+                    Hola, soy tu asistente de NexoNeural. Estoy sincronizado con la lección actual. Pregúntame cualquier
+                    duda o resuelve los nodos interactivos del vídeo para sumar puntos.
+                </div>
+            </div>
+
+            <div class="quick-prompts">
+                <button type="button" class="chip" data-prompt="Resúmeme este módulo en 3 puntos clave">Resumir
+                    módulo</button>
+                <button type="button" class="chip" data-prompt="¿Cómo evito que el agente entre en bucle?">Evitar
+                    bucles</button>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <label for="chat-input" class="sr-only">Escribe tu duda al tutor IA</label>
+                <input type="text" id="chat-input" placeholder="Pregunta sobre la lección..." autocomplete="off"
+                    required />
+                <button type="submit" class="btn btn--primary btn--sm">Enviar</button>
+            </form>
+        </aside>
+
+        <!-- COLUMNA 3: DESPLEGABLE OTROS CURSOS / MÓDULOS -->
+        <aside id="courses-drawer" class="courses-drawer" aria-label="Otros cursos y módulos">
+            <div class="drawer-header">
+                <h2 class="drawer-title">Otros cursos</h2>
+                <button type="button" id="toggle-courses-btn" class="drawer-toggle" aria-expanded="true"
+                    title="Plegar o desplegar cursos">
+                    &raquo;
+                </button>
+            </div>
+
+            <div id="courses-list" class="courses-list"></div>
+        </aside>
+
+    </main>
+
+    <script type="module" src="../js/curso.js"></script>
+</body>
+
+</html>
