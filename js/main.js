@@ -3,12 +3,13 @@ import { VALID_CODES, FREE_GUIDES } from "./config.js";
 const codeForm = document.getElementById("code-form");
 const codeInput = document.getElementById("access-code");
 const feedback = document.getElementById("code-feedback");
-const fillDemoBtn = document.getElementById("fill-demo-btn");
 
-// Rellenar código demo con 1 clic
-fillDemoBtn?.addEventListener("click", () => {
-  codeInput.value = "NEXO2026";
-  codeInput.focus();
+// Rellenar código demo con 1 clic (AGENTE01, AGENTE02, NEXO2026)
+document.querySelectorAll("[data-demo-code]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    codeInput.value = btn.dataset.demoCode;
+    codeInput.focus();
+  });
 });
 
 // Validar código y guardar sesión

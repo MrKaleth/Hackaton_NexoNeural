@@ -55,15 +55,19 @@
 
                     <form id="code-form" class="code-form">
                         <label for="access-code" class="sr-only">Código de acceso</label>
-                        <input type="text" id="access-code" placeholder="Ej: NEXO2026" autocomplete="off" required />
+                        <input type="text" id="access-code" placeholder="Ej: AGENTE01" autocomplete="off" required />
                         <button type="submit" class="btn btn--primary">Acceder al curso</button>
                     </form>
 
                     <p id="code-feedback" class="code-feedback" aria-live="polite"></p>
 
                     <div class="demo-hint">
-                        <span>¿Evaluando la demo?</span>
-                        <button type="button" id="fill-demo-btn" class="link-btn">Usar código NEXO2026</button>
+                        <span>Acceso rápido demo:</span>
+                        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                            <button type="button" class="link-btn" data-demo-code="AGENTE01">AGENTE01</button>
+                            <button type="button" class="link-btn" data-demo-code="AGENTE02">AGENTE02</button>
+                            <button type="button" class="link-btn" data-demo-code="NEXO2026">NEXO2026</button>
+                        </div>
                     </div>
                 </div>
 
